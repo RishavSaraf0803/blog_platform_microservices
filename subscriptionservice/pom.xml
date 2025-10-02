@@ -4,14 +4,14 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.stackroute</groupId>
-        <artifactId>weatherapp</artifactId>
+        <artifactId>blog-platform</artifactId>
         <version>0.0.1-SNAPSHOT</version>
     </parent>
     <groupId>com.stackroute</groupId>
-    <artifactId>subscriptionservice</artifactId>
+    <artifactId>subscription-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>SubscriptionService</name>
-    <description>Demo project for Spring Boot</description>
+    <description>Subscription Service for Blog Platform</description>
     <packaging>jar</packaging>
     <properties>
         <java.version>11</java.version>
@@ -25,27 +25,30 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
-        
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt</artifactId>
             <version>0.7.0</version>
         </dependency>
-        
-        
         <dependency>
-		    <groupId>junit</groupId>
-		    <artifactId>junit</artifactId>
-		    <version>4.13</version>
-		    <scope>test</scope>
-		</dependency>
-        
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>

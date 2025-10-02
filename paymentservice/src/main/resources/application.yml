@@ -1,4 +1,6 @@
 spring:
+  application:
+    name: payment-service
   data:
     mongodb:
       host: localhost
@@ -6,7 +8,25 @@ spring:
       database: PaymentDB
 server:
   port: 8082
-      
-    
-#spring.data.mongodb.uri=mongodb+srv://root:<password>@cluster0.eekpb.mongodb.net/PaymentDB?retryWrites=true&w=majority
-#spring.data.mongodb.database=paymentDB
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+# Production monitoring and health checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true

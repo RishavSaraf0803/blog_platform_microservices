@@ -42,7 +42,6 @@ public class JwtFilter extends GenericFilterBean{
                 throw new ServletException("Access denied or Invalid user");
 
             }
-
-
+        }
     }
 }

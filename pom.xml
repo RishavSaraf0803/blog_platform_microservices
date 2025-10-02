@@ -9,14 +9,40 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.stackroute</groupId>
-    <artifactId>weatherapp</artifactId>
+    <artifactId>blog-platform</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>weatherapp</name>
-    <description>Demo project for Spring Boot</description>
+    <name>Blog Platform</name>
+    <description>Medium-like Blog Platform with Microservices</description>
     <packaging>pom</packaging>
     <properties>
         <java.version>11</java.version>
+        <spring-cloud.version>2020.0.3</spring-cloud.version>
     </properties>
+    
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- Exclude Spring MVC from API Gateway -->
+            <dependency>
+                <groupId>com.stackroute</groupId>
+                <artifactId>api-gateway</artifactId>
+                <version>0.0.1-SNAPSHOT</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.springframework.boot</groupId>
+                        <artifactId>spring-boot-starter-web</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+    
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -30,7 +56,14 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
@@ -51,7 +84,10 @@
             </plugin>
         </plugins>
     </build>
+    
     <modules>
+        <module>eureka-server</module>
+        <module>api-gateway</module>
         <module>favoriteservice</module>
         <module>userservice</module>
         <module>subscriptionservice</module>

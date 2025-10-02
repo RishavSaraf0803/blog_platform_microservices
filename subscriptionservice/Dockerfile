@@ -1,4 +1,5 @@
-FROM java:11-jre-slim
+FROM openjdk:11-jre-slim
 EXPOSE 8085
-ADD target/subscriptionservice-docker.jar subscriptionsservice-docker.jar
-ENTRYPOINT ["java","-jar","/subscriptionservice-docker.jar"]
+COPY ./target/subscription-service-0.0.1-SNAPSHOT.jar /usr/src/subscription-service-0.0.1-SNAPSHOT.jar
+WORKDIR /usr/src
+CMD ["java","-jar","subscription-service-0.0.1-SNAPSHOT.jar"]

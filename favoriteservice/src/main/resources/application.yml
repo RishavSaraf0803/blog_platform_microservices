@@ -1,8 +1,40 @@
 spring:
+  application:
+    name: blog-service
   data:
     mongodb:
       host: localhost
       port: 27017
-      database: FavouriteCities
+      database: BlogPlatformDB
 server:
- port: 8090
+  port: 8090
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+# Blog platform specific configurations
+blog:
+  platform:
+    name: "Medium Clone"
+    version: "1.0.0"
+    max-claps-per-user: 50
+    reading-time-calculation: true
+
+# Production monitoring and health checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true

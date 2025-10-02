@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:mysql://mysql:3306/userdb
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: false
+      dialect: org.hibernate.dialect.MySQL5Dialect
+server:
+  port: 8081
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${spring.application.instance_id:${random.value}}
+
+# App Properties
+weather.app.jwtSecret: ${JWT_SECRET:jwtWeatherApp.comSecretKey}
+weather.app.jwtExpiration: ${JWT_EXPIRATION:86400}
+
+# Production monitoring and health checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
