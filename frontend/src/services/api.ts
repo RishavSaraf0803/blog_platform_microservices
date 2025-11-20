@@ -70,9 +70,44 @@ class ApiService {
   }
 
   async getBlogsByCategory(category: string): Promise<BlogPost[]> {
-    const response: AxiosResponse<ApiResponse<BlogPost[]>> = 
+    const response: AxiosResponse<ApiResponse<BlogPost[]>> =
       await this.api.get(`/api/v1/blog/category/${category}`);
     return response.data.data;
+  }
+
+  async createBlogPost(postData: {
+    authorId: string;
+    title: string;
+    content: string;
+    excerpt?: string;
+    coverImageUrl?: string;
+    tags?: string[];
+    category?: string;
+    isPremium?: boolean;
+    publishImmediately?: boolean;
+  }): Promise<BlogPost> {
+    const response: AxiosResponse<ApiResponse<BlogPost>> =
+      await this.api.post('/api/v1/blog/posts', postData);
+    return response.data.data;
+  }
+
+  async updateBlogPost(postId: string, authorId: string, postData: {
+    title?: string;
+    content?: string;
+    excerpt?: string;
+    coverImageUrl?: string;
+    tags?: string[];
+    category?: string;
+    isPremium?: boolean;
+    status?: string;
+  }): Promise<BlogPost> {
+    const response: AxiosResponse<ApiResponse<BlogPost>> =
+      await this.api.put(`/api/v1/blog/posts/${postId}?authorId=${authorId}`, postData);
+    return response.data.data;
+  }
+
+  async deleteBlogPost(postId: string, authorId: string): Promise<void> {
+    await this.api.delete(`/api/v1/blog/posts/${postId}?authorId=${authorId}`);
   }
 
   async clapPost(postId: string): Promise<void> {

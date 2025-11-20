@@ -1,8 +1,13 @@
 package com.stackroute.favoriteservice.controller;
 
+import com.stackroute.favoriteservice.dto.BlogPostResponse;
+import com.stackroute.favoriteservice.dto.CreateBlogPostRequest;
+import com.stackroute.favoriteservice.dto.UpdateBlogPostRequest;
 import com.stackroute.favoriteservice.model.BlogPost;
 import com.stackroute.favoriteservice.model.UserInteraction;
 import com.stackroute.favoriteservice.service.BlogService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -11,6 +16,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -19,15 +25,47 @@ import java.util.Optional;
 @CrossOrigin(origins = "*")
 @RequestMapping("api/v1/blog")
 public class BlogController {
-    
+
+    private static final Logger logger = LoggerFactory.getLogger(BlogController.class);
+
     @Autowired
     private BlogService blogService;
-    
-    // Create a new blog post
+
+    /**
+     * Create a new blog post with validation
+     */
     @PostMapping("/posts")
-    public ResponseEntity<?> createPost(@RequestBody BlogPost blogPost) {
-        BlogPost createdPost = blogService.createPost(blogPost);
-        return new ResponseEntity<>(createdPost, HttpStatus.CREATED);
+    public ResponseEntity<BlogPostResponse<BlogPost>> createPost(@Valid @RequestBody CreateBlogPostRequest request) {
+        logger.info("Creating blog post for author: {}", request.getAuthorId());
+        BlogPost createdPost = blogService.createPostFromDTO(request);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(BlogPostResponse.success("Blog post created successfully", createdPost));
+    }
+
+    /**
+     * Update an existing blog post
+     */
+    @PutMapping("/posts/{postId}")
+    public ResponseEntity<BlogPostResponse<BlogPost>> updatePost(
+            @PathVariable String postId,
+            @RequestParam String authorId,
+            @Valid @RequestBody UpdateBlogPostRequest request) {
+        logger.info("Updating blog post: {} by author: {}", postId, authorId);
+        BlogPost updatedPost = blogService.updatePost(postId, authorId, request);
+        return ResponseEntity.ok(BlogPostResponse.success("Blog post updated successfully", updatedPost));
+    }
+
+    /**
+     * Delete a blog post
+     */
+    @DeleteMapping("/posts/{postId}")
+    public ResponseEntity<BlogPostResponse<String>> deletePost(
+            @PathVariable String postId,
+            @RequestParam String authorId) {
+        logger.info("Deleting blog post: {} by author: {}", postId, authorId);
+        blogService.deletePost(postId, authorId);
+        return ResponseEntity.ok(BlogPostResponse.success("Blog post deleted successfully", postId));
     }
     
     // Publish a blog post

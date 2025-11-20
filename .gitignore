@@ -31,3 +31,36 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Environment & Secrets ###
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets/
+
+### Logs ###
+*.log
+logs/
+*.log.*
+
+### Docker ###
+docker-compose.override.yml
+.docker/
+
+### OS ###
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+### Temporary files ###
+*.tmp
+*.temp
+*.swp
+*.swo
+*~

@@ -9,12 +9,14 @@ import java.util.Optional;
 
 @Repository
 public interface UserInteractionRepository extends MongoRepository<UserInteraction, String> {
-    
+
     Optional<UserInteraction> findByUserIdAndPostId(String userId, String postId);
-    
+
     List<UserInteraction> findByUserIdAndIsReadTrueOrderByLastReadAtDesc(String userId);
-    
+
     List<UserInteraction> findByUserIdAndIsBookmarkedTrue(String userId);
-    
+
     List<UserInteraction> findByUserIdAndIsClappedTrue(String userId);
+
+    void deleteByPostId(String postId);
 }

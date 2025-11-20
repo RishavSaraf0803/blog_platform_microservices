@@ -15,6 +15,7 @@ import {
   BookmarkBorder,
   TrendingUp,
   Home,
+  Create,
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -68,6 +69,15 @@ const Navbar: React.FC = () => {
 
           {isAuthenticated ? (
             <>
+              <Button
+                color="inherit"
+                onClick={() => navigate('/blog/create')}
+                variant="outlined"
+                sx={{ borderColor: 'white', '&:hover': { borderColor: 'white', backgroundColor: 'rgba(255,255,255,0.1)' } }}
+              >
+                <Create sx={{ mr: 1 }} />
+                Write
+              </Button>
               <IconButton
                 size="large"
                 aria-label="account of current user"

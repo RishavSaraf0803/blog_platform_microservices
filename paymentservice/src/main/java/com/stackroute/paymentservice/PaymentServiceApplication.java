@@ -2,12 +2,18 @@ package com.stackroute.paymentservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
-import org.springframework.boot.autoconfigure.jdbc.XADataSourceAutoConfiguration;
 import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-@SpringBootApplication(exclude={DataSourceAutoConfiguration.class, XADataSourceAutoConfiguration.class})
+/**
+ * Payment Service Application
+ * Handles subscription management and payment processing with MySQL
+ */
+@SpringBootApplication
 @EnableEurekaClient
+@EnableJpaRepositories
+@EnableTransactionManagement
 public class PaymentServiceApplication {
 
     public static void main(String[] args) {
